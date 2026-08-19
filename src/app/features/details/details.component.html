@@ -1,0 +1,108 @@
+<section>
+  <div class="min-h-screen bg-black text-white">
+    <!-- Backdrop -->
+    <div class="relative h-[500px]">
+      <img
+        class="w-full h-full object-cover opacity-40"
+        [src]="'https://image.tmdb.org/t/p/original' + moviedetails.backdrop_path"
+        [alt]="moviedetails.title"
+      />
+
+      <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+    </div>
+
+    <!-- Movie Details -->
+    <div class="relative -mt-48 px-8 lg:px-20">
+      <div class="flex flex-col lg:flex-row gap-10">
+        <!-- Images Carousel -->
+        <div class="w-full lg:w-1/4">
+          <div id="custom-controls-gallery" class="relative w-full" data-carousel="slide">
+            <!-- Carousel wrapper -->
+            <div class="relative h-96 overflow-hidden rounded-xl">
+              <!-- Poster -->
+              <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                <img
+                  class="absolute block w-full h-full object-cover"
+                  [src]="'https://image.tmdb.org/t/p/w500' + moviedetails.poster_path"
+                  [alt]="moviedetails.title"
+                />
+              </div>
+
+              <!-- Backdrop -->
+              <div class="hidden duration-700 ease-in-out" data-carousel-item="active">
+                <img
+                  class="absolute block w-full h-full object-cover"
+                  [src]="'https://image.tmdb.org/t/p/w500' + moviedetails.backdrop_path"
+                  [alt]="moviedetails.title"
+                />
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex justify-center items-center gap-5 pt-4">
+              <button
+                type="button"
+                class="bg-yellow-500 text-black px-4 py-2 rounded-lg"
+                data-carousel-prev
+              >
+                Prev
+              </button>
+
+              <button
+                type="button"
+                class="bg-yellow-500 text-black px-4 py-2 rounded-lg"
+                data-carousel-next
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="flex-1">
+          <h1 class="text-5xl font-bold text-yellow-500 mb-4">
+            {{ moviedetails.title }}
+          </h1>
+
+          <!-- Rating / Date / Runtime -->
+          <div class="flex flex-wrap items-center gap-4 mb-5">
+            <span class="bg-yellow-500 text-black px-3 py-1 rounded-lg font-bold">
+              ⭐ {{ moviedetails.vote_average }}
+            </span>
+
+            <span>
+              {{ moviedetails.release_date }}
+            </span>
+
+            <span> {{ moviedetails.runtime }} min </span>
+          </div>
+
+          <!-- Genres -->
+          <div class="flex gap-3 flex-wrap mb-6">
+            @for (genre of moviedetails.genres; track genre.id) {
+              <span class="bg-gray-800 px-4 py-2 rounded-full text-sm">
+                {{ genre.name }}
+              </span>
+            }
+          </div>
+
+          <!-- Overview -->
+          <p class="text-gray-300 text-lg leading-8 max-w-3xl">
+            {{ moviedetails.overview }}
+          </p>
+
+          <!-- Buttons -->
+          <div class="flex gap-4 mt-8">
+            <button
+              [routerLink]="['/moviecast', id]"
+              class="border border-yellow-500 text-yellow-500 px-6 py-3 rounded-lg hover:bg-yellow-500 hover:text-black"
+            >
+              Show Movie Cast
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
